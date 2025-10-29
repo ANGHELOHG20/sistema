@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes</title>
+</head>
+
+<body>
+
+    <h1>Listado de clientes</h1>
+
+    <a th:href="@{/clientes/nuevoCliente}">Nuevo cliente</a>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <th>Tipo de Cliente</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>DNI</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>RUC</th>
+                <th>Razón Social</th>
+                <th>Acciones</th>
+            </tr>
+        </tbody>
+        <tr th:each="cliente : ${listaClientes}">
+            <td th:text="${cliente.idCliente}"></td>
+            <td th:text="${cliente.tipoCliente}"></td>
+            <td th:text="${cliente.nombre}"></td>
+            <td th:text="${cliente.apellidos}"></td>
+            <td th:text="${cliente.dni}"></td>
+            <td th:text="${cliente.correo}"></td>
+            <td th:text="${cliente.telefono}"></td>
+            <td th:text="${cliente.ruc}"></td>
+            <td th:text="${cliente.razonSocial}"></td>
+            <td>
+                <a th:href="@{/clientes/editarCliente/{idCliente}(idCliente=${cliente.idCliente})}">Editar</a>
+                <a th:href="@{/clientes/eliminarCliente/{idCliente}(idCliente=${cliente.idCliente})}">Eliminar</a>
+            </td>
+        </tr>
+        <thead>
+
+        </thead>
+    </table>
+
+</body>
+
+</html>

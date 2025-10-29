@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Usuario</title>
+</head>
+
+<body>
+    <h1 th:text="${usuario.idUsuario == 0} ? 'Nuevo Usuario' : 'Editar Usuario' "></h1>
+
+    <form th:action="@{${usuario.idUsuario == 0} ? '/usuarios/crearUsuario' : '/usuarios/actualizarUsuario'}"
+    th:object="${usuario}" method="post">
+
+
+        <!-- ID oculto (solo se usa al editar) -->
+        <input type="hidden" th:field="*{idUsuario}" />
+        
+        <label>Alias:</label>
+        <input type="text" th:field="*{alias}" placeholder="Alias" required>
+        <br>
+
+        <label>Rol:</label>
+        <select th:field="*{rol}">
+            <option value="" disabled selected>Seleccione...</option>
+            <option th:each="rol : ${roles}" th:value="${rol}" th:text="${rol}"></option>
+        </select>
+        <br>
+
+        <button type= "submit" th:text="${usuario.idUsuario == 0} ? 'Guardar' : 'Actualizar' "></button>
+        <button type= "reset">Limpiar</button>
+        <a th:href="@{/usuarios}">Cancelar</a>
+        
+    </form>
+</body>
+
+</html>

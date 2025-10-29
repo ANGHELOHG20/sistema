@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuario</title>
+</head>
+<body>
+     <thead>
+        <h1>Lista de Usuarios</h1>
+        <a th:href="@{/usuarios/nuevoUsuario}">Nuevo Usuario</a>
+    </thead>
+
+    <table>
+    <tbody>
+        <tr>
+            <th>Id</th>
+            <th>Alias</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+        </tr>
+
+        <tr th:each = "usuario : ${listaUsuarios}">
+            <td th:text = "${usuario.idUsuario}"></td>
+            <td th:text = "${usuario.alias}"></td>
+            <td th:text = "${usuario.rol}"></td>
+            <td>
+                <a th:href="@{/usuarios/editarUsuario/{idUsuario}(idUsuario=${usuario.idUsuario})}">Editar</a>
+                <a th:href="@{/usuarios/eliminarUsuario/{idUsuario}(idUsuario=${usuario.idUsuario})}">Eliminar</a>
+            </td>
+        </tr>
+        </table>
+    </tbody>
+</body>
+</html>
